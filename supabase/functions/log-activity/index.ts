@@ -4,7 +4,7 @@
 //         supabase secrets set LOG_SECRET=<a long random string>
 
 const DISCORD_ID = '594504468931018752'
-const LASTFM = 'https://ws.audioscrobbler.com/2.0/?api_key=205fde5ac384cbeb38a3d285ccecd477&format=json&user=SC-136&method=user.getrecenttracks&limit=1'
+const LISTENBRAINZ = 'https://api.listenbrainz.org/1/user/SC136/playing-now'
 const EDITORS = /visual studio code|^code$|vscodium|cursor|zed|intellij|pycharm|webstorm|clion|android studio|neovim|vim|sublime|arduino|antigravity|xcode/i
 const ANIME_SITES = /animepahe|hianime|aniwatch|crunchyroll|9anime|gogoanime|zoro\.to/i
 const KEEP_DAYS = 30
@@ -18,19 +18,18 @@ async function getJSON(url: string, headers: Record<string, string> = {}) {
 }
 
 async function guess(): Promise<Guess> {
-  const [lanyard, lastfm, events] = await Promise.all([
+  const [lanyard, listenbrainz, events] = await Promise.all([
     getJSON('https://api.lanyard.rest/v1/users/' + DISCORD_ID).catch(() => null),
-    getJSON(LASTFM).catch(() => null),
+    getJSON(LISTENBRAINZ).catch(() => null),
     getJSON('https://api.github.com/users/SC136/events?per_page=10', { 'User-Agent': 'sc.is-a.dev log-activity' }).catch(() => null),
   ])
   const p = lanyard && lanyard.success ? lanyard.data : null
   const acts: any[] = (p && p.activities) || []
   const game = acts.find((x) => x.type !== 4 && x.type !== 2)
   const spotify = p && p.listening_to_spotify && p.spotify
-  const track = lastfm && lastfm.recenttracks && lastfm.recenttracks.track && lastfm.recenttracks.track[0]
-  const lfmPlaying = track && track['@attr'] && track['@attr'].nowplaying === 'true'
-  const song = lfmPlaying
-    ? { name: track.name as string, artist: (track.artist['#text'] || track.artist.name) as string }
+  const track = listenbrainz && listenbrainz.payload && listenbrainz.payload.listens && listenbrainz.payload.listens[0]
+  const song = track
+    ? { name: track.track_metadata.track_name as string, artist: track.track_metadata.artist_name as string }
     : spotify ? { name: spotify.song as string, artist: String(spotify.artist).split(';')[0].trim() } : null
   const status = p ? p.discord_status : 'offline'
   const hour = new Date(Date.now() + 5.5 * 3600000).getUTCHours() // IST

@@ -450,7 +450,7 @@
         .row-trail { flex: none; color: var(--on-surface-variant); }
 
         /* ---------- listening ---------- */
-        /* ---------- Last.fm: what's playing now, the last few tracks, and the month in artists ---------- */
+        /* ---------- Listening card (ListenBrainz): what's playing now, the last few tracks, and the month in artists ---------- */
         .lastfm { position: relative; border-radius: 20px; background: var(--surface-high); overflow: hidden; }
         /* listen along: 30 seconds of the song, with a ring that fills as it plays */
         .lastfm:has(.lf-play:not([hidden])) .lf-now { padding-right: 84px; }
@@ -1756,8 +1756,8 @@
             <span class="avatar-hint-label">tap me!</span>
             <svg class="avatar-hint-arrow" viewBox="182 85 169 364" fill="currentColor"><path d="M266.7 167.6c-1.7 4.1-6.6 7.6-2.1 12.8.7.8.7 3.2.1 3.7-7.1 6.5-3.4 15.7-5.3 23.4-3 11.8-8.4 22.2-13.4 32.9-4.4 9.4-9.7 18.3-14.6 27.4-.3.5-.2 1.5-.6 1.7-11.2 4.1-11.7 16.2-18 23.9-.7.9-1.5 4.1-3.3-.2-2.5-5.8-1.5-11.2-1.2-16.8 0-.8.1-1.7.1-2.5-.6.1-1.7.1-1.8.3-2.3 7.3-7.2 6.5-12.9 4.6-.7-.2-2.6 2.3-3.5 3.7-.5.8 4.3 2.8-.5 3.2-2.2.2-3.5 0-3.6-3-.1-8.3.7-16.3 2.7-24.5 3.2-12.5 10.3-22.7 17-33.3 9.9-15.6 19.4-31.4 29.6-46.8 6.9-10.4 14.8-20.2 22.4-30.1 5-6.5 10.2-12.8 15.3-19.3.6-.7 1.6-1.6 1.5-2.3-.8-7 4-12.2 5.3-18.5.7-3.6 1-7.9-.4-11.1-1.7-4-.8-6.9 2.3-7.8 2.2-.7 5.7.8 6.8 4.5.6 2 3.3 3.8 3.1 5.5-1 8.8 5.2 14.3 8.5 21.2 3.8 7.9 6.4 16.7 10.4 24.1 7.2 13.3 12.2 27.1 17.2 41.2 1 2.7 3.3 5 5 7.5-.4-2.9-.4-5.9-1.2-8.7-2.6-8.7-4.2-18.1-8.5-25.9-6.7-12.4-12-25.2-17.1-38.2-1.9-4.8-5.2-9.1-8.4-13.2-2.1-2.7-.3-2.5 1.3-2.4 3.1.1 3 .2 2.4-2-.4-1.2-.9-2.3-.9-3.5 0-.8.5-2.1 1.1-2.3.7-.3 1.9.2 2.5.7.9.8 1.7 1.9 2.2 3 2.4 5.9 4.5 11.9 7 17.8 2 4.7 4.9 9.1 6.8 13.9 4.2 10.7 8.1 21.6 11.9 32.5 1.5 4.3 2.6 8.8 3.5 13.3 1.6 8.2 3.1 16.5 4.2 24.8.2 1.3-1.4 3.9-2.2 3.9-1.6 0-3.3-1.3-4.9-2.1 3.5-5.7-3.4-7.2-4.7-11-2.2-6.6-5.1-13-7.7-19.4-.3-.8-.6-1.7-.9-2.6-.4.8-1.1 1.7-1 2.3.9 3.9 1.6 7.8 3.1 11.5 3.5 8.4 7.4 16.6 11 25 1.3 3.1 3.4 6.3 3.3 9.4-.5 13.7 8.3 24.3 11.3 36.7.5 2.1.7 2.2-2.1 1.8-2.6-.4-3.7.5-2.8 3.1.4 1.1 1.5 2.1 1.6 3.2.8 12.5 1.4 25 2 37.6.1 1 .4 2.2-.1 2.9-.9 1.6-2.2 2.9-3.3 4.3-1.1-1.2-2.7-2.3-3.1-3.7-3.8-11.5-7.5-23.1-11.2-34.8-4.6-14.8-9-29.7-13.8-44.5-3.2-9.8-7-19.4-10.5-29.1-1.1-3.1-2.1-6.4-3.2-9.5-.4-1-1.3-1.7-1.9-2.6-.7.8-1.7 1.6-1.9 2.6-2.1 13.5-3.4 27-4.6 40.6-1.2 13.5 1.8 26.5 1.1 39.8-.2 4.5-.5 9.4-.6 14.1-.1 5 .3 9.9-1.5 15.1-2.1 6.1-1.6 13.1-2.3 19.7-.5 4.7-1.2 9.3-2 13.9-.1.7-1 1.7-1.6 1.8-1.4.1-2.8-.3-4.2-.5.8 1.3 1.8 2.5 2.3 4 .7 2 1.5 4.1 1.5 6.2.2 5.9.1 11.8.1 17.7v4.9c-1.1-.1-2.2-.4-3.3-.3-.2 0-.7 1.4-.6 1.6 3.4 3.1-.2 6.2 0 9.2.4 5.3-1 10.6 1.7 16 3.4 6.6 1 14.1-.3 20.8-.6 3.2-1.9 5.4.3 8.4.6.8-.5 2.9-.8 4.4-1.6-.9-3.6-1.4-4.6-2.7-1-1.3-.9-3.5-1.6-5.2-.3-.7-1.3-1.1-2-1.6-.2.9-.8 1.8-.7 2.6.8 3.6 1.8 7.1 2.7 10.7.3 1.3.2 2.7.3 4-1.5-.2-3.3 0-4.6-.7-.8-.4-1-2.1-1.5-3.1-.3 1.2-.8 2.4-.9 3.5-.1 2.9.3 6-.2 8.8-.2 1.1-2 2-3.1 3-.9-1.3-1.9-2.5-2.6-3.8-.3-.5-.3-1.4 0-1.9 4.1-8 1.9-16.6 1.6-24.8-.2-5.4 2.7-10.3.8-16.2-1.5-4.6 1.2-10.5 1.5-15.8.3-5.9-.6-11.9.2-17.7 1.6-10.3 4.8-20.5 3.6-30.9-1.9-15.2-1.6-30.3-1.8-45.5 0-.9-.6-1.7-.9-2.6-.4.8-1 1.6-1 2.4-.7 9.6-1.3 19.1-2 28.7-.2 2.2-.8 4.3-1.1 6.4-.3 2.4-4.1 6.4 2.5 6.4.2 0 .7 3.6.5 5.4-.2 1.8-1.9 3.5-1.8 5.1 1.5 12.6-4.3 24.3-4.1 36.8.2 10.4-2.4 20.6-3.6 30.9-.9 8.2-1.4 16.1-6.2 23.1-.6.9-1.4 1.6-2 2.5-.6-1.2-1.9-2.5-1.8-3.6.4-5 .3-10.3 2.1-14.9 3.2-8.2 2.2-16.8 3.5-25.1 2.8-18.3 3.7-36.9 4.6-55.4.7-14.2 2.5-28.5 3.9-42.6.9-9 .3-18 1.7-26.8 3.6-21.7.7-43.5 1.9-65.2.1-2.7 1.3-5.4 1.9-8 1.8-7.8 3.4-15.5.5-23.8.8-1.5 1-2.6 1.3-3.6l-1.3-.3-.5 3.4Zm-60 80.7.1-1.8c-.4.6-.8 1.2-2.1 1.8.3.7.7 1.3 1 3-2 2.8-4.1 5.4-5.8 8.3-1.2 2-1.8 4.3-2.7 6.4 2.2-1.7 4.8-3.1 6.5-5.2 1.8-2.3 2.9-5.3 3.9-8.1.2-.5-1.2-1.6-1.8-3.5 0 0 0-1 1-1Zm70.8-7.9.8-3.2-1.3-.3c-.2 1.1-.3 2.3-1.5 3.4-.3.7-.7 1.3-2 2-1 .8-2.6 1.4-2.8 2.3-.5 1.7-.1 3.7-1.1 5.6l-.1 1.8c.4-.6.8-1.2 2.1-1.8 1-2.6 2-5.3 3.9-7.9.3-.7.7-1.3 2-2Zm-47.2-41.4-.1 5.8c.4-1.6.8-3.2 1.1-4.8.1-.3 0-.6 1-.9l.1-1.8c-.4.6-.8 1.2-2.1 1.8Zm31.5-49.2c-4.7 8.1-12.5 14.8-11.8 25.6l-.8 3.2 1.3.3c.2-1.1.3-2.3 1.5-3.4 4.4-8.2 9.6-16.1 11.8-25.6l.8-3.2-1.3-.3c-.2 1.1-.3 2.3-1.5 3.4Zm24.6 101.4-.5-10.3c-.5.1-1.3.2-1.3.3.2 3.7.5 7.3.8 11 0 0 .6 0 .9 1 0 2 .2 4 0 5.9-.3 3 2.2 8-4.5 6.9 0 .8-.1 1.7.1 2.5.7 2 2.3 4 2.3 5.9-.4 13.5-1.1 27-1.9 40.5-.2 3.4-1.3 6.7-1.8 10-.1.6.8 1.3 1.2 1.9.2-.6.5-1.1.7-1.7.7-2 1.7-4 1.9-6.1.8-6.6.5-13.4 2.2-19.8 3-11.1 2.3-22.4 3.5-33.6.5-4.3-2.3-9-3.6-14.5Zm3.9-63 .7 2.6c.4-1.2.9-2.4 2.3-3.6 1.2-4.9 2.6-10.1-.9-14.5-2.2-2.8-5.2-5-4.1-9.2.1-.5-.4-1.1-.7-1.6-.4.7-1.2 1.3-1.2 2-.1 5.6-1 11.4.2 16.7 1.3 5.4-5.3 10.1-.7 15.4.2.2-1.3 1.8-2 2.7-.5-.8-1.3-1.5-1.4-2.3-.8-4.3-1.6-8.6-1.9-13-.4-4.3.1-8.7.1-13.1 0-5.5-7.1-10-2.2-16.1.2-.2-.7-1.3-1.1-2-.7.7-1.9 1.3-2 2.1-.4 3.8-.5 7.7-1.8 11.5-.3.5-.7 1-1 1.6-2.1 4.7.6 9.2.6 13.8 0 0 .4 0 .7.1.2-3.8.5-7.7.7-11.5.1-1.3 0-2.6 1-3.9 1 .5 2.8 1 2.8 1.6.3 3.9.7 8 0 11.8-1.5 8.7 3.6 17.3.2 26 0 .1 1.3.9 1.9.9 1.8 0 4.1-1 5.2-.2 2.1 1.4 2.6 1.4 2.6-1 0-4.6-.1-9.2.1-13.8.1-1.2 1.2-2.4 1.9-2.5Zm16.7-3c5.5 18 11 36 16.6 54 .9 3 2.3 5.8 3.4 8.7-.4-2.9-.9-5.8-1.3-8.7-1.6-13.8-6.3-26.8-10-40-1.9-7-6.7-13.4-7.4-20.4-1.6-15-7.8-28.1-14.1-41.3-.6-1.3-2-2.2-3.1-3.3-.3 1.5-1.1 3.2-.7 4.5 1 3.5 2.4 6.9 3.9 10.1 5.4 11.3 8.6 23.3 12.7 36.4Zm-32.4 117.2c3.8 4.2 3 10 1.4 13.7-1.8 4.3-.7 8.2-1.4 12.2-.1.8.5 1.7.8 2.6.4-.8 1-1.5 1-2.3.1-2.6-.7-5.5.2-7.8 2.7-6.8 3-13.4.1-20.1-.3-.7-.2-2.2.3-2.6 7.6-6.1.1-15.8 5.2-22.5.2-.3-1.4-1.9-2.1-2.9-.6.9-1.3 1.8-1.7 2.8-.8 2.3-.9 5-2.1 7-4.6 7.4-5.1 10.6-1.9 20Zm-67.8-69.9c-2.3 3-4.6 5.9-6.8 9-.3.4 0 1.3 0 1.9.7-.1 1.7.1 2-.3 4-4.5 8.2-8.9 11.6-13.9 3.2-4.8 5.5-10.1 7.9-15.4.5-1.2-.3-3.1-.5-4.6-1.1.9-2.6 1.6-3.3 2.8-3.4 6.4-6.6 13-10.9 20.5Zm2.9 34.5c1.7-5.2 5.4-10 3.9-16-.2-.9-.6-1.7-.8-2.6-.4.7-.7 1.5-1.1 2.2-4.4 7.8-5.5 17.9-15.3 22-.3.1-.5 2-.1 2.5.5.6 1.9 1 2.5.7 3.7-2.1 7.3-4.5 10.9-8.8Zm62.9 110.3c1.3 0 3.7 0 3.8-.2.2-2.6-.2-5.3.2-7.8 1.4-8.3-3.7-17.5 3.2-25.2.2-.3-2.4-3.1-3.6-4.7-.5 1-1.4 2-1.5 3.1-.8 5.6-2.3 11.3-1.7 16.8.6 5.5-1.3 10.7-.3 18ZM245.1 227.7c-1.3 2.1-2.7 4.1-3.9 6.2-.3.4.1 1.2.1 1.9.7-.1 1.7-.1 2-.5 1.5-1.9 3.4-3.8 4.1-6.1 2.1-7.2 8-13.1 7.7-21.3-.1-1.6.6-3.1 1-4.7-1 1.4-2.3 2.8-3 4.3-2.7 6-5.3 12.1-7.9 20.1Zm-2-15.8c1.3-1.7 4.1-4.4 3.7-5.1-2.1-3.4-2.4-6.2.2-9.4.2-.3-.6-1.9-1.2-2.1-.7-.2-2.5.6-2.4.7 1.3 5.9-4.3 9.4-5.1 14.7-.6 3.6-2.6 6.9.8 10.1 1-2.6 2.1-5.3 4.1-8.9Zm4.9-42.3c-8.1 5.6-9.7 15.3-14.7 22.8-.3.5.4 1.7.7 2.5.7-.5 1.5-1 2-1.6 6.1-6.6 9.5-14.7 11.9-23.7Zm-20.6 89.6c.6-2.6 1.5-5.2 1.8-7.9.1-.8-1.6-2.3-2.6-2.6-.7-.1-2.4 1.3-2.6 2.2-.8 3.6-.6 7.2-3.9 10.2-1.4 1.2-.2 5.4-.2 8.2 1.6-1.8 3.2-3.7 4.8-5.5.9-1 1.8-1.8 2.7-4.7Zm43.3-47.3c1.8 1.4 3.7 2 3.9-1.1.3-6.2.2-12.4 0-18.5-.1-1.7-1.2-3.4-1.9-5-.2-.6-.5-1.1-.7-1.6-.4.6-1.2 1.3-1.2 1.9-.1 7.5-.1 15-.1 24.4Zm-47.2 17.7c.7 4 1.3 8.1 2 12.1.2.9.5 1.7.8 2.6.9-.8 2.6-1.6 2.6-2.5.2-3-.2-6.1-.5-9.1-.1-1.2-.8-2.3-1-3.4-.5-2.8 5.5-5.6 0-8.4-1 2.6-2 5.3-3.9 8.9Zm50.1-6.9c.3 2.1.5 4.3 1.1 6.4.2.6 1.3 1.4 1.9 1.4.7 0 1.8-.9 1.9-1.5.8-4.9 1.5-9.8 1.9-14.7.1-.9-1.5-1.9-2.3-2.9-.5.7-1.1 1.4-1.5 2.2-1.4 2.7-2.6 5.4-3 9.1Zm14.7-3c-.6-2.7-2.3-5.7-1.6-7.9.8-2.3 2.1-2.9-1.3-3-2.9-.1-3.4 1.3-3 3.5.6 3.7 1.1 7.4 2 11 .7 2.4 2.1 4.6 3.2 7 .2-2.5.5-5.1.7-7.6 0-.3 0-.7 0-3Zm-17.7-80.7c-.9 4.2-2 8.4-2.7 12.6-.4 2-.2 4-.3 6 1-1.8 2.1-3.6 3-5.5.8-1.6 1.4-3.4 1.9-5.1.8-2.9-.1-7.8-1.8-8Zm10.8-12.8c2.6-1.8 3.6-4.4 2.8-7.3-.4-1.6-1.9-3-2.9-4.4-.3 1.5-.7 2.9-.9 4.4-.4 2.5-.7 4.9 1 7.4Zm-68.8 149.7c-.3 2.1-.9 4.3-.9 6.4 0 1.8.6 3.6.9 5.4.9-1.6 2-3 2.7-4.7.7-1.7 1.4-3.5 1.2-5.2-.1-1-1.9-1.9-3.9-1.9Zm68.8-21.7c-.4-2.4-.8-4.8-1.3-7.2-.1-.3-1.1-.8-1.5-.7-.8.2-1.8.8-2 1.4-1 4.2 2.1 9.2 6.2 10.3.2 0 1-1 .9-1.5-.1-.5-.8-.9-2.3-2.4Zm-63.9-16.7c0-1.6.1-3.2 0-4.9 0-.6-.4-1.1-.6-1.7-.4.2-1.2.3-1.3.7-1.4 3.3-2.8 6.6-3.9 10-.2.7.5 1.7.7 2.5.7-.6 1.5-1 2-1.8.8-1.2 1.4-2.6 3.1-5Zm55.1 25.6c.7 2 1.2 4 2.1 5.9.3.6 1.6.8 2.4.9.4 0 .9-.6 1.3-1-4.2-2.4.1-4.8-.1-7.1-.1-1.3-1.8-2.4-2.7-3.6-.7 1.3-1.3 2.6-3 4.9Zm63.9-14.8c1 2.2 1.9 4.4 3 6.5.2.4 1.2.3 1.8.5-.6-2-1.5-3.9-1.7-6-.4-3.1-1.3-4.3-3.1-1ZM275.6 405.9c-.3-2.2-.6-4.3-1-6.5-.1-.5-.7-.9-1-1.3-.2.2-.5.4-.7.7-1.7 2.4.3 9.4 3 10.7.2-.9.5-1.8-.3-3.6Zm-58-158.5c0 1.3-.1 2.6 0 3.9.1.9.4 1.8.6 2.7.4-.9.9-1.8 1.3-2.7.7-1.3 1.4-2.6 2.1-4 .4-.9.6-1.8 1-2.7-1.3.6-2.7 1.3-5 2.9Zm13.8-33.5 1.9-6c-.5-.1-1.3-.4-1.3-.4-.9 1.9-1.8 3.8-2.4 5.8-.1.4.6 1 1.9.5Zm43.3 175.3-.6-6.5c-.4 2.2-1.1 4.3-1.3 6.5-.1 1.5.3 3.1.6 4.6.5-.2 1.2-.3 1.3-.7.2-.6.1-1.3.1-3.9Zm-78.7-133.9c1.1-.5 2.6-.7 3.2-1.5.5-.6.4-2.9-.1-3-2.4-1.1-3.5 0-3.2 4.5Zm84.6-106.3c.4 2.9.8 5.8 1.1 8.7.2-3 .4-6 .5-9 0-.2-.4-.4-1.6.3Zm-37.4 41.4 3.9-.8-1.1-4c-.6 1.3-1.3 2.6-2.9 4.8Zm29.5 84.7 1.3 2.7 2.6-2.6c-1.3-.7-2.6-1.3-3.9 0Zm-2 139.8-2 1c.7.3 1.3.7 2-1Zm0-159.5-2 1c.7.3 1.3.7 2-1Zm-36.4-6.9-2.5.5c.1.4.3 1.2.3 1.2 1.1-.2 2.1-.5 2.1-1.7Zm89.5-38.4 2-1c-.7-.3-1.3-.7-2 1Zm-35.4-65-.5-2.5c-.4.1-1.2.3-1.2.3.2 1.1.5 2.1 1.7 2.2Zm-11.8-2 2-1c-.7-.3-1.3-.7-2 1Zm7.9-15.8 1.2.8c-.1-.6-.1-1.2-1.2-.8Zm-23.6 41.4a807 807 0 0 0 1.2.8c-.1-.6-.1-1.2-1.2-.8Zm67.8 58.1-.8 1.2c.6-.1 1.2-.1.8-1.2Zm8.8 42.3 1.2.8c-.1-.6-.1-1.2-1.2-.8Z"/></svg>
         </div>
-        <!-- My best guess at what I'm doing, worked out from Discord, Last.fm, GitHub, the weather and the clock -->
-        <p class="now-guess" id="nowGuess" aria-live="polite" title="my best guess, from discord, last.fm, github and the time in mumbai" hidden><span class="ms" id="nowGuessIcon">psychology</span><span id="nowGuessText"></span></p>
+        <!-- My best guess at what I'm doing, worked out from Discord, ListenBrainz, GitHub, the weather and the clock -->
+        <p class="now-guess" id="nowGuess" aria-live="polite" title="my best guess, from discord, listenbrainz, github and the time in mumbai" hidden><span class="ms" id="nowGuessIcon">psychology</span><span id="nowGuessText"></span></p>
     </section>
 
     <section data-brand="sc" class="card intro" aria-labelledby="introTitle">
@@ -1847,10 +1847,10 @@
             <div class="shape-icon" style="--shape-a: var(--shape-flower8); --shape-b: var(--shape-cookie12);"><span class="ms">headphones</span></div>
             <h2 class="card-title" id="listenTitle">what i'm listening to</h2>
             <div class="lastfm" id="lastfm" aria-live="polite">
-                <a class="lf-now" id="lfNow" href="https://www.last.fm/user/SC-136" target="_blank" rel="noopener noreferrer">
+                <a class="lf-now" id="lfNow" href="https://listenbrainz.org/user/SC136/" target="_blank" rel="noopener noreferrer">
                     <span class="lf-art" id="lfArt"><span class="ms">music_note</span></span>
                     <span class="lf-text">
-                        <span class="lf-status" id="lfStatus"><span class="ms">graphic_eq</span><span id="lfStatusText">asking last.fm…</span></span>
+                        <span class="lf-status" id="lfStatus"><span class="ms">graphic_eq</span><span id="lfStatusText">asking listenbrainz…</span></span>
                         <span class="lf-title" id="lfTitle">–</span>
                         <span class="lf-artist" id="lfArtist"></span>
                     </span>
@@ -2363,7 +2363,7 @@
     addEventListener('scroll', hideTip, { passive: true });
 
     // ---------- my best guess at what I'm doing right now ----------
-    // Discord, Last.fm and GitHub drop what they know in here as it arrives; the line under the avatar is worked out from it
+    // Discord, ListenBrainz and GitHub drop what they know in here as it arrives; the line under the avatar is worked out from it
     const NOW = { discord: null, song: null, push: null };
     const ANIME_SITES = /animepahe|hianime|aniwatch|crunchyroll|9anime|gogoanime|zoro\.to/i;
     const EDITORS = /visual studio code|^code$|vscodium|cursor|zed|intellij|pycharm|webstorm|clion|android studio|neovim|vim|sublime|arduino|antigravity|xcode/i;
@@ -2473,7 +2473,7 @@
     }
     // ---------- "music" colour theme: a Material 3 scheme made from the cover art of the latest track ----------
     const MUSIC_VARS = ['primary', 'on-primary', 'primary-container', 'on-primary-container', 'secondary-container', 'on-secondary-container', 'tertiary', 'tertiary-container', 'on-tertiary-container', 'surface', 'surface-lowest', 'surface-low', 'surface-container', 'surface-high', 'surface-highest', 'on-surface', 'on-surface-variant', 'outline', 'outline-variant'];
-    let musicCover = '';      // the newest track's cover that Last.fm actually has
+    let musicCover = '';      // the newest track's cover that was found
     let musicCoverUsed = '';  // the cover the current colours came from
     let colourLib = null, musicSeed = null;
     const loadColourLib = () => (colourLib = colourLib || import('https://cdn.jsdelivr.net/npm/@material/material-color-utilities@0.3.0/+esm'));
@@ -3860,38 +3860,37 @@
         }, { threshold: 0.5 }).observe(latest);
     })();
 
-    // ---------- Last.fm: now playing, the last few tracks, and the month in artists (a read-only public key) ----------
-    const LFM = 'https://ws.audioscrobbler.com/2.0/?api_key=205fde5ac384cbeb38a3d285ccecd477&format=json&user=SC-136';
-    const NO_ART = '2a96cbd8b46e442fc41c2b86b821562f'; // what Last.fm serves when it has no cover
-    const lfArt = (t, size) => {
-        const i = (t.image || []).find((x) => x.size === size) || (t.image || []).slice(-1)[0];
-        return i && i['#text'] && !i['#text'].includes(NO_ART) ? i['#text'] : '';
+    // ---------- ListenBrainz: now playing, the last few listens, and the month in artists (public, no key) ----------
+    const LB = 'https://api.listenbrainz.org/1/', LB_USER = 'SC136';
+    const lbGet = (path) => fetch(LB + path).then((r) => (r.status === 204 ? {} : r.json())); // 204: stats not worked out yet
+    // one listen, in the shape the rest of the page uses; the cover is the Cover Art Archive's when ListenBrainz matched the release
+    const lbTrack = (l) => {
+        const m = l.track_metadata, map = m.mbid_mapping || {}, info = m.additional_info || {};
+        return {
+            name: m.track_name,
+            artist: m.artist_name,
+            uts: l.listened_at,
+            url: info.origin_url || (map.recording_mbid ? 'https://musicbrainz.org/recording/' + map.recording_mbid : ''),
+            art: map.caa_id && map.caa_release_mbid ? `https://archive.org/download/mbid-${map.caa_release_mbid}/mbid-${map.caa_release_mbid}-${map.caa_id}_thumb250.jpg` : '',
+        };
     };
-    // Scrobbles from other apps often arrive without an album, so Last.fm has no cover. Look one up elsewhere:
-    // Last.fm's own album for the track, then iTunes (only if it's clearly the same artist). Hits are remembered.
+    // Listens that ListenBrainz couldn't match to a release have no cover. Look one up on iTunes
+    // (only if it's clearly the same artist). Hits are remembered.
     const artStore = (() => { try { return JSON.parse(localStorage.getItem('sc136-art-v1')) || {}; } catch (e) { return {}; } })();
     const artMiss = new Set();
     const plain = (v) => String(v || '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
     async function findArt(t) {
-        const direct = lfArt(t, 'extralarge');
-        if (direct) return direct;
-        const artist = t.artist['#text'] || t.artist.name, key = plain(artist + t.name);
+        if (t.art) return t.art;
+        const key = plain(t.artist + t.name);
         if (artStore[key]) return artStore[key];
         if (artMiss.has(key)) return '';
         let url = '';
         try {
-            const d = await fetch(LFM + '&method=track.getInfo&autocorrect=1&track=' + encodeURIComponent(t.name) + '&artist=' + encodeURIComponent(artist)).then((r) => r.json());
-            const images = d.track && d.track.album && d.track.album.image;
-            url = images ? lfArt({ image: images }, 'extralarge') : '';
+            const q = t.name.replace(/\s*[(\[].*?[)\]]\s*/g, ' ').trim() + ' ' + t.artist;
+            const d = await fetch('https://itunes.apple.com/search?entity=song&limit=3&term=' + encodeURIComponent(q)).then((r) => r.json());
+            const hit = (d.results || []).find((r) => plain(r.artistName).includes(plain(t.artist)) || plain(t.artist).includes(plain(r.artistName)));
+            if (hit) url = hit.artworkUrl100.replace(/\/\d+x\d+bb\./, '/600x600bb.');
         } catch (e) {}
-        if (!url) {
-            try {
-                const q = t.name.replace(/\s*[(\[].*?[)\]]\s*/g, ' ').trim() + ' ' + artist;
-                const d = await fetch('https://itunes.apple.com/search?entity=song&limit=3&term=' + encodeURIComponent(q)).then((r) => r.json());
-                const hit = (d.results || []).find((r) => plain(r.artistName).includes(plain(artist)) || plain(artist).includes(plain(r.artistName)));
-                if (hit) url = hit.artworkUrl100.replace(/\/\d+x\d+bb\./, '/600x600bb.');
-            } catch (e) {}
-        }
         if (url) {
             artStore[key] = url;
             const keys = Object.keys(artStore);
@@ -3904,42 +3903,43 @@
         const m = Math.max(0, Math.round((Date.now() / 1000 - uts) / 60));
         return m < 1 ? 'just now' : m < 60 ? m + ' min ago' : m < 1440 ? Math.round(m / 60) + ' h ago' : Math.round(m / 1440) + ' d ago';
     };
-    async function loadLastfm() {
+    async function loadListens() {
         try {
-            const [rec, info, top] = await Promise.all([
-                fetch(LFM + '&method=user.getrecenttracks&limit=8').then((r) => r.json()),
-                fetch(LFM + '&method=user.getinfo').then((r) => r.json()),
-                fetch(LFM + '&method=user.gettopartists&period=1month&limit=3').then((r) => r.json()),
+            const [rec, now, count, top] = await Promise.all([
+                lbGet('user/' + LB_USER + '/listens?count=8'),
+                lbGet('user/' + LB_USER + '/playing-now'),
+                lbGet('user/' + LB_USER + '/listen-count'),
+                lbGet('stats/user/' + LB_USER + '/artists?range=month&count=3').catch(() => ({})),
             ]);
-            const tracks = rec.recenttracks && rec.recenttracks.track;
-            if (!tracks || !tracks.length) throw new Error('no tracks');
+            const past = ((rec.payload && rec.payload.listens) || []).map(lbTrack);
+            const live = now.payload && now.payload.listens && now.payload.listens[0];
+            const tracks = live ? [lbTrack(live), ...past] : past; // the one playing right now comes first, like the history after it
+            if (!tracks.length) throw new Error('no tracks');
             const first = tracks[0];
-            const playing = !!(first['@attr'] && first['@attr'].nowplaying === 'true');
+            const playing = !!live;
             const arts = await Promise.all(tracks.slice(0, 3).map(findArt));
             const art = arts[0];
             // the page's "music" colours use the newest track that has a cover
-            offerMusicCover(arts.find(Boolean) || tracks.slice(3).map((t) => lfArt(t, 'extralarge')).find(Boolean) || '');
+            offerMusicCover(arts.find(Boolean) || tracks.slice(3).map((t) => t.art).find(Boolean) || '');
             $('lfArt').innerHTML = art ? `<img src="${esc(art)}" alt="" loading="lazy">` : '<span class="ms">music_note</span>';
-            setText('lfStatusText', playing ? 'playing right now' : 'last played ' + lfAgo(+first.date.uts));
+            setText('lfStatusText', playing ? 'playing right now' : 'last played ' + lfAgo(first.uts));
             $('lfStatus').firstElementChild.textContent = playing ? 'graphic_eq' : 'history';
             setText('lfTitle', first.name);
-            setText('lfArtist', first.artist['#text'] || first.artist.name);
-            $('lfNow').href = first.url;
-            NOW.song = { playing, name: first.name, artist: first.artist['#text'] || first.artist.name };
+            setText('lfArtist', first.artist);
+            $('lfNow').href = first.url || 'https://listenbrainz.org/user/' + LB_USER + '/';
+            NOW.song = { playing, name: first.name, artist: first.artist };
             paintGuess();
             offerPreview(NOW.song);
             $('lfRecent').innerHTML = tracks.slice(1, 3).map((t, i) => {
-                const a = lfArt(t, 'small') || arts[i + 1];
-                const who = t.artist['#text'] || t.artist.name;
-                return `<li><a href="${esc(t.url)}" target="_blank" rel="noopener noreferrer">${a ? `<img src="${esc(a)}" alt="" loading="lazy">` : '<span class="lf-mini"></span>'}<span class="lf-line">${esc(t.name)} <span>· ${esc(who)}</span></span><time>${t.date ? lfAgo(+t.date.uts) : 'now'}</time></a></li>`;
+                const a = arts[i + 1];
+                return `<li><a href="${esc(t.url || 'https://listenbrainz.org/user/' + LB_USER + '/')}" target="_blank" rel="noopener noreferrer">${a ? `<img src="${esc(a)}" alt="" loading="lazy">` : '<span class="lf-mini"></span>'}<span class="lf-line">${esc(t.name)} <span>· ${esc(t.artist)}</span></span><time>${t.uts ? lfAgo(t.uts) : 'now'}</time></a></li>`;
             }).join('');
-            const u = info.user || {};
-            const artists = (top.topartists && top.topartists.artist) || [];
-            $('lfFoot').innerHTML = `<b>${(+u.playcount || 0).toLocaleString()}</b> scrobbles`
-                + (u.artist_count ? ` · <b>${(+u.artist_count).toLocaleString()}</b> artists` : '')
-                + (artists.length ? ` · this month: ${artists.map((x) => esc(x.name)).join(', ')}` : '');
+            const total = count.payload && count.payload.count;
+            const artists = (top.payload && top.payload.artists) || [];
+            $('lfFoot').innerHTML = (total ? `<b>${(+total).toLocaleString()}</b> listens` : '')
+                + (artists.length ? (total ? ' · ' : '') + 'this month: ' + artists.map((x) => esc(x.artist_name)).join(', ') : '');
         } catch (e) {
-            setText('lfStatusText', 'last.fm is quiet right now');
+            setText('lfStatusText', 'listenbrainz is quiet right now');
             setText('lfTitle', 'nothing to show');
         }
     }
@@ -4091,8 +4091,8 @@
         preview.currentTime = 0;
     });
 
-    loadLastfm();
-    setInterval(() => { if (!document.hidden) loadLastfm(); }, 45000); // keeps "playing right now" honest
+    loadListens();
+    setInterval(() => { if (!document.hidden) loadListens(); }, 45000); // keeps "playing right now" honest
 
     // ---------- this week in numbers: songs, pushes, repos and episodes since Monday (Mumbai time) ----------
     (function () {
@@ -4132,30 +4132,26 @@
         const epsFmt = (n) => n + (n === 1 ? ' episode' : ' episodes') + ' watched';
         const pushFmt = (n) => n + (n === 1 ? ' push' : ' pushes');
 
-        // Last.fm: every scrobble since Monday, counted per day (200 a page)
+        // ListenBrainz: every listen since Monday, counted per day
         async function songs() {
-            const key = 'sc136-week-songs-v4', c = readCache(key);
+            const key = 'sc136-week-songs-v5', c = readCache(key);
             if (c && c.week === weekStart && Date.now() - c.savedAt < TTL) return c;
             try {
                 const perDay = [0, 0, 0, 0, 0, 0, 0], plays = new Map();
-                for (let page = 1, pages = 1; page <= pages && page <= 6; page++) {
-                    const d = await fetchJSON(LFM + '&method=user.getrecenttracks&limit=200&from=' + Math.floor(weekStart / 1000) + '&page=' + page);
-                    const rt = d.recenttracks;
-                    if (!rt) throw new Error('lastfm');
-                    pages = +(rt['@attr'] && rt['@attr'].totalPages) || 1;
-                    [].concat(rt.track || []).forEach((t) => {
-                        if (!t.date) return; // the one playing right now has no date yet
-                        const i = Math.floor((t.date.uts * 1000 - weekStart) / DAY);
-                        if (i >= 0 && i < 7) perDay[i]++;
-                        const artist = t.artist['#text'] || t.artist.name || '', k = artist + '\u0001' + t.name;
-                        const hit = plays.get(k) || { name: t.name, artist, n: 0, raw: t };
-                        hit.n++;
-                        plays.set(k, hit);
-                    });
-                }
+                // shortcut: one page of up to 1000 listens (the earliest ones since Monday), upgrade to paging by min_ts if a week ever tops that
+                const d = await fetchJSON(LB + 'user/' + LB_USER + '/listens?count=1000&min_ts=' + Math.floor(weekStart / 1000));
+                if (!d.payload || !Array.isArray(d.payload.listens)) throw new Error('listenbrainz');
+                d.payload.listens.map(lbTrack).forEach((t) => {
+                    const i = Math.floor((t.uts * 1000 - weekStart) / DAY);
+                    if (i >= 0 && i < 7) perDay[i]++;
+                    const k = t.artist + '\u0001' + t.name;
+                    const hit = plays.get(k) || { name: t.name, artist: t.artist, n: 0, raw: t };
+                    hit.n++;
+                    plays.set(k, hit);
+                });
                 const top = [...plays.values()].sort((a, b) => b.n - a.n).slice(0, 3);
-                // the cover for each, the way the listening card finds them (Last.fm's own, else iTunes')
-                await Promise.all(top.map(async (x) => { x.art = await findArt(x.raw).catch(() => ''); x.url = x.raw.url || ''; delete x.raw; }));
+                // the cover for each, the way the listening card finds them (the release's own, else iTunes')
+                await Promise.all(top.map(async (x) => { x.art = await findArt(x.raw).catch(() => ''); x.url = x.raw.url; delete x.raw; }));
                 writeCache(key, { week: weekStart, perDay, top });
                 return { perDay, top };
             } catch (e) {
@@ -4180,7 +4176,7 @@
                 : topRow('–', 'nothing played yet this week', 'it fills in as i listen');
         }).catch(() => {
             fail('wkSongs');
-            $('wkTop').innerHTML = topRow('–', 'last.fm is taking a nap', 'the most played songs will be back');
+            $('wkTop').innerHTML = topRow('–', 'listenbrainz is taking a nap', 'the most played songs will be back');
         });
 
         // GitHub: public push events since Monday
