@@ -2365,6 +2365,7 @@
     // ---------- my best guess at what I'm doing right now ----------
     // Discord, ListenBrainz and GitHub drop what they know in here as it arrives; the line under the avatar is worked out from it
     const NOW = { discord: null, song: null, push: null };
+    let LISTENS = null;       // what ListenBrainz last said: { past, live, total, artists }
     const ANIME_SITES = /animepahe|hianime|aniwatch|crunchyroll|9anime|gogoanime|zoro\.to/i;
     const EDITORS = /visual studio code|^code$|vscodium|cursor|zed|intellij|pycharm|webstorm|clion|android studio|neovim|vim|sublime|arduino|antigravity|xcode/i;
     function guessNow() {
@@ -3602,7 +3603,7 @@
     // ---------- Discord: live presence over Lanyard's websocket ----------
     const DISCORD_ID = '594504468931018752';
     const STATUS = { online: ['online', '#23a55a'], idle: ['idle', '#f0b232'], dnd: ['do not disturb', '#f23f43'], offline: ['offline', '#80848e'] };
-    let discordSince = 0, discordBase = '', spotifyTimes = null;
+    let discordSince = 0, discordBase = '', spotifyTimes = null, spotifyId = '';
     const assetUrl = (appId, key) => {
         if (!key) return '';
         if (key.startsWith('mp:')) return 'https://media.discordapp.net/' + key.slice(3);
@@ -3617,6 +3618,8 @@
         if (!p) return;
         NOW.discord = p;
         paintGuess();
+        const sid = p.listening_to_spotify && p.spotify ? p.spotify.track_id || p.spotify.song : '';
+        if (sid !== spotifyId) { spotifyId = sid; paintListens(); }
         const [label, colour] = STATUS[p.discord_status] || STATUS.offline;
         $('discordDot').style.setProperty('--status', colour);
         const u = p.discord_user || {};
@@ -3911,37 +3914,55 @@
                 lbGet('user/' + LB_USER + '/listen-count'),
                 lbGet('stats/user/' + LB_USER + '/artists?range=month&count=3').catch(() => ({})),
             ]);
-            const past = ((rec.payload && rec.payload.listens) || []).map(lbTrack);
             const live = now.payload && now.payload.listens && now.payload.listens[0];
-            const tracks = live ? [lbTrack(live), ...past] : past; // the one playing right now comes first, like the history after it
-            if (!tracks.length) throw new Error('no tracks');
-            const first = tracks[0];
-            const playing = !!live;
-            const arts = await Promise.all(tracks.slice(0, 3).map(findArt));
-            const art = arts[0];
-            // the page's "music" colours use the newest track that has a cover
-            offerMusicCover(arts.find(Boolean) || tracks.slice(3).map((t) => t.art).find(Boolean) || '');
-            $('lfArt').innerHTML = art ? `<img src="${esc(art)}" alt="" loading="lazy">` : '<span class="ms">music_note</span>';
-            setText('lfStatusText', playing ? 'playing right now' : 'last played ' + lfAgo(first.uts));
-            $('lfStatus').firstElementChild.textContent = playing ? 'graphic_eq' : 'history';
-            setText('lfTitle', first.name);
-            setText('lfArtist', first.artist);
-            $('lfNow').href = first.url || 'https://listenbrainz.org/user/' + LB_USER + '/';
-            NOW.song = { playing, name: first.name, artist: first.artist };
-            paintGuess();
-            offerPreview(NOW.song);
-            $('lfRecent').innerHTML = tracks.slice(1, 3).map((t, i) => {
-                const a = arts[i + 1];
-                return `<li><a href="${esc(t.url || 'https://listenbrainz.org/user/' + LB_USER + '/')}" target="_blank" rel="noopener noreferrer">${a ? `<img src="${esc(a)}" alt="" loading="lazy">` : '<span class="lf-mini"></span>'}<span class="lf-line">${esc(t.name)} <span>· ${esc(t.artist)}</span></span><time>${t.uts ? lfAgo(t.uts) : 'now'}</time></a></li>`;
-            }).join('');
-            const total = count.payload && count.payload.count;
-            const artists = (top.payload && top.payload.artists) || [];
-            $('lfFoot').innerHTML = (total ? `<b>${(+total).toLocaleString()}</b> listens` : '')
-                + (artists.length ? (total ? ' · ' : '') + 'this month: ' + artists.map((x) => esc(x.artist_name)).join(', ') : '');
+            LISTENS = {
+                past: ((rec.payload && rec.payload.listens) || []).map(lbTrack),
+                live: live ? lbTrack(live) : null,
+                total: count.payload && count.payload.count,
+                artists: (top.payload && top.payload.artists) || [],
+            };
+            if (!LISTENS.past.length && !LISTENS.live) throw new Error('no tracks');
+            await paintListens();
         } catch (e) {
             setText('lfStatusText', 'listenbrainz is quiet right now');
             setText('lfTitle', 'nothing to show');
         }
+    }
+    // Paints the card from the last ListenBrainz answer. ListenBrainz only hears about a Spotify song hours later and
+    // never knows what is playing, so the song Discord says is playing (live over Lanyard) goes on top of its history.
+    let listenSeq = 0;
+    async function paintListens() {
+        if (!LISTENS) return;
+        const seq = ++listenSeq;
+        const sp = NOW.discord && NOW.discord.listening_to_spotify && NOW.discord.spotify;
+        const live = sp
+            ? { name: sp.song, artist: String(sp.artist).split(';')[0].trim(), uts: 0, url: sp.track_id ? 'https://open.spotify.com/track/' + sp.track_id : '', art: sp.album_art_url || '' }
+            : LISTENS.live;
+        const again = live && LISTENS.past[0] && plain(LISTENS.past[0].artist + LISTENS.past[0].name) === plain(live.artist + live.name);
+        const tracks = live ? [live, ...LISTENS.past.slice(again ? 1 : 0)] : LISTENS.past; // the one playing right now comes first, like the history after it
+        const first = tracks[0];
+        const playing = !!live;
+        const arts = await Promise.all(tracks.slice(0, 3).map(findArt));
+        if (seq !== listenSeq) return; // a newer paint has started
+        const art = arts[0];
+        // the page's "music" colours use the newest track that has a cover
+        offerMusicCover(arts.find(Boolean) || tracks.slice(3).map((t) => t.art).find(Boolean) || '');
+        $('lfArt').innerHTML = art ? `<img src="${esc(art)}" alt="" loading="lazy">` : '<span class="ms">music_note</span>';
+        setText('lfStatusText', playing ? 'playing right now' : 'last played ' + lfAgo(first.uts));
+        $('lfStatus').firstElementChild.textContent = playing ? 'graphic_eq' : 'history';
+        setText('lfTitle', first.name);
+        setText('lfArtist', first.artist);
+        $('lfNow').href = first.url || 'https://listenbrainz.org/user/' + LB_USER + '/';
+        NOW.song = { playing, name: first.name, artist: first.artist };
+        paintGuess();
+        offerPreview(NOW.song);
+        $('lfRecent').innerHTML = tracks.slice(1, 3).map((t, i) => {
+            const a = arts[i + 1];
+            return `<li><a href="${esc(t.url || 'https://listenbrainz.org/user/' + LB_USER + '/')}" target="_blank" rel="noopener noreferrer">${a ? `<img src="${esc(a)}" alt="" loading="lazy">` : '<span class="lf-mini"></span>'}<span class="lf-line">${esc(t.name)} <span>· ${esc(t.artist)}</span></span><time>${t.uts ? lfAgo(t.uts) : 'now'}</time></a></li>`;
+        }).join('');
+        const { total, artists } = LISTENS;
+        $('lfFoot').innerHTML = (total ? `<b>${(+total).toLocaleString()}</b> listens` : '')
+            + (artists.length ? (total ? ' · ' : '') + 'this month: ' + artists.map((x) => esc(x.artist_name)).join(', ') : '');
     }
     // ---------- listen along: 30 seconds of the song on the card, from iTunes' previews ----------
     const previews = new Map();

@@ -541,7 +541,7 @@ All components take their colours from role tokens, so they work in every palett
 
 **Squiggle progress.** Android's wavy media progress: a wave travels along the played part and the rest is a flat track. On the listening card preview, the wave is drawn live from an `AnalyserNode` so it moves with the music, eases down to a flat line on pause and back up on play. It runs at the same 20px a second as the Discord bar.
 
-**Listening** (ListenBrainz; the card keeps the Last.fm red). Art, status ("playing right now" or "last played 5 min ago"), title, artist and a `.lf-play` button for a 30-second iTunes preview, then two recent tracks, a footer of monthly stats, and a Spotify embed of the current favourite.
+**Listening** (ListenBrainz; the card keeps the Last.fm red). The song on top is the one Discord says is playing on Spotify (live over Lanyard), because ListenBrainz hears about listens hours late and never knows what is playing; history under it comes from ListenBrainz. Art, status ("playing right now" or "last played 5 min ago"), title, artist and a `.lf-play` button for a 30-second iTunes preview, then two recent tracks, a footer of monthly stats, and a Spotify embed of the current favourite.
 
 **Charts.** The GitHub year grid uses 4 levels of `--primary` mixed into `--surface-high` (32/56/80/100%, oklab), and its cells grow to circles on hover. The monthly bars use `--h`. The language bar and legend use GitHub linguist colours. Tracks are on-surface at 8–14%.
 
